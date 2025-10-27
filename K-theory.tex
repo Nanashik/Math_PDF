@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{ltjsarticle}
+%
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{ascmac}
+%
+\setlength{\textwidth}{\fullwidth}
+\setlength{\textheight}{40\baselineskip}
+\addtolength{\textheight}{\topskip}
+\setlength{\voffset}{-0.2in}
+\setlength{\topmargin}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+%
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{cor}{corollary}[section]
+
+\theoremstyle{definition}
+\newtheorem{dfn}{Definition}[section]
+\newtheorem{eg}{Example}[section]
+
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}[section]
+%
+\title{Vector bundle and K-theory}
+\author{WNanashi}
+\date{\today}
+\begin{document}
+\maketitle
+%
+%
+\section{ベクトル束を考えるモチベーション}
+$S^2\subset \mathbb R^3$上の点$x$に対して、接空間$P_x$が張れる。$P_x$は$2$次元ベクトル空間で、$x$を零ベクトル($0_X$)として持つ。$v_x\in P_x$は$x$を始点とする矢印と見ることができる。$TS^2$を$S^2$上に張れるすべての接ベクトル空間を集めたものとして定義する。\\
+$v_x\in P_x$を$\mathbb R^3$のベクトルとして見ることを考える。この写像を$\tau :TS^2\to \mathbb R^3$とする。するとこれは全射だが単射でない。$\mathbb R^3$の零出ないベクトルについて、$\tau (v_x)$は無限の$x$により引き起こされる。特に$x$は大円上の点である。また、$\tau(0_x)=0$より、$\tau^{-1}(0)=S^2$が従う。\\
+一方で、位置を保存した写像
+\begin{align*}
+  TS^2&\to S^2\times \mathbb R^3\\
+  v_x &\mapsto (x,\tau(v_x))
+\end{align*}
+は単射である。したがって、$TS^2$を$S^2\times \mathbb R^3$の部分空間としてみなせる。\\
+この位相空間の特徴は$\bigsqcup_{x\in S^2}P_x$であることが挙げられる。すなわち、$S^2$でパラメトライズされた$2$次元ベクトル空間の連続族として見ることができる。このような空間として、$S^2\times \mathbb R^2$が挙げられる。これらは同型だろうか？同型の具体的な定義は後に与えるが、位相空間として同相で、各ベクトル空間が線形同型なものと見れば良い。したがって
+\begin{align*}
+  h:TS^2&\overset{\approx}{\to} S^2\times \mathbb R^2\\
+  P_x &\overset{\cong}{\to}\{x\}\times \mathbb R^2
+\end{align*}
+を考える。このような$h$があるとする。このとき、$0\neq v\in \mathbb R^2$に対して族 $v_x=h^{-1}(x,v)$を取る。これは$S^2$上非零の連続ベクトル場である。
+\begin{prop}[毛玉の定理]
+  偶数次元の超球面上のベクトル場は必ず零店を持つ。
+\end{prop}
+今、$S^2$上にベクトル場を張っているので、これに反する。\\
+$\leadsto$$h$は存在しない。\\
+$\leadsto$$TS^2$はねじれていて、$S^2\times \mathbb R^2$ではない。
+
+\newpage
+
+同様に、$S^1$上の接ベクトル(接線)を集めた$TS^1$を考える。この場合、$S\ni x\mapsto ix\in \mathbb R^2$によって非零の連続場を貼ることができる。
+\begin{align*}
+  h:S^1\times \mathbb R &\to TS^1\\
+  (x,t)&\mapsto tix
+\end{align*}
+は同型を与える。すなわち、円柱と接ベクトルを集めたものは同型である。これは、与えたベクトル場を立てることによって観察することができる。同様に
+\begin{align*}
+  h:S^3\times \mathbb R &\to TS^1\\
+  (x,t_1,t_2,t_3)&\mapsto t_1ix+t_2jx+t_3kx
+\end{align*}
+で$TS^3$と$S^3\times \mathbb R^3$の同型を与える。
+このような性質$TS^n\cong S^n\times \mathbb R^n$は実は$n=1,3,7$のみが満たす。\\
+したがって、一般的には$TS^n\ncong S^n \times \mathbb R^n$だが、局所的には同型とみなすことができる。\\
+$S^2$上の北極$x$を取る。$x$の近くの点$y$に対して、$P_y\to P_x$を射影によって与えると、$P_y\cong P_x$を得る。これが連続的にできる$y$の範囲を$U$考える。赤道上の点$z$に対して$P_z$を$P_x$に射影すると、直線に潰れる。したがって$U$は北半球となる。\\このように、全体ではねじれていても局所的に真っ直ぐにして連続的なベクトル空間を張るということをベクトル束では考える。
+%
+%
+\end{document}
