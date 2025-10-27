@@ -32,7 +32,8 @@
 \maketitle
 %
 %
-\section{ベクトル束を考えるモチベーション}
+\section{ベクトル束のことはじめ}
+\subsection{ベクトル束を考えるモチベーション}
 $S^2\subset \mathbb R^3$上の点$x$に対して、接空間$P_x$が張れる。$P_x$は$2$次元ベクトル空間で、$x$を零ベクトル($0_X$)として持つ。$v_x\in P_x$は$x$を始点とする矢印と見ることができる。$TS^2$を$S^2$上に張れるすべての接ベクトル空間を集めたものとして定義する。\\
 $v_x\in P_x$を$\mathbb R^3$のベクトルとして見ることを考える。この写像を$\tau :TS^2\to \mathbb R^3$とする。するとこれは全射だが単射でない。$\mathbb R^3$の零出ないベクトルについて、$\tau (v_x)$は無限の$x$により引き起こされる。特に$x$は大円上の点である。また、$\tau(0_x)=0$より、$\tau^{-1}(0)=S^2$が従う。\\
 一方で、位置を保存した写像
@@ -70,6 +71,100 @@ $\leadsto$$TS^2$はねじれていて、$S^2\times \mathbb R^2$ではない。
 このような性質$TS^n\cong S^n\times \mathbb R^n$は実は$n=1,3,7$のみが満たす。\\
 したがって、一般的には$TS^n\ncong S^n \times \mathbb R^n$だが、局所的には同型とみなすことができる。\\
 $S^2$上の北極$x$を取る。$x$の近くの点$y$に対して、$P_y\to P_x$を射影によって与えると、$P_y\cong P_x$を得る。これが連続的にできる$y$の範囲を$U$考える。赤道上の点$z$に対して$P_z$を$P_x$に射影すると、直線に潰れる。したがって$U$は北半球となる。\\このように、全体ではねじれていても局所的に真っ直ぐにして連続的なベクトル空間を張るということをベクトル束では考える。
+
+\subsection{ベクトル束の構築}
+以下、断りがない限り写像はすべて連続とする。
+\begin{dfn}[$n$次元ベクトル束]
+  $p:E\to B$が$n$次元ベクトル束とは、$b\in B$に対して$p^{-1}(b)$が実ベクトル空間となり、次を満たすこと\\
+  $B$の開被覆$(U_\alpha)_\alpha$で、各$\alpha$について同相写像
+  \begin{align*}
+    h_\alpha:p^{-1}(U_\alpha)&\to U_\alpha \times \mathbb R^n\\
+    p^{-1}(b)&\overset{\cong}{\mapsto} \{b\}\times \mathbb R^n
+  \end{align*}
+  が存在するような物がある。\\
+  $h_\alpha$を局所自明化、$B$を底空間、$E$を全空間、ベクトル空間$p^{-1}(b)$をファイバーという。\\
+  ほかが自明のとき、単にベクトル束$E$という。
+\end{dfn}
+ベクトル空間のスカラーを$\mathbb R$でなく$\mathbb C$で取ると、複素ベクトル束というが、しばらくは実ベクトル空間のみを考える。
+\begin{eg}[自明束]$E=B\times \mathbb R^n \overset{p}{\to} B$
+\end{eg}
+\begin{eg}[メビウス束]
+  $I\times \mathbb R$を$(0,t)\sim (1,-t)$で割ったものを$E$とする。
+  \begin{align*}
+    I\times \mathbb R &\overset{proj.}{\to}I\\
+    &\downarrow 誘導\\
+    p:E&\to S^1
+  \end{align*}
+  は$1$次元ベクトル束となり、縁のないメビウスの輪と同型。局所自明化は$1$個では無理。北極と南極を抜いたものを$U_+,U_-$として取れば良い。
+\end{eg}
+\begin{eg}[接束]
+  $S^n\subset \mathbb R^{n+1}$の接束$p:E\to S^n,E=\{(x,v)\in S^n\times \mathbb R^{n+1}\mid x\perp v\}$\\
+  局所自明化は先に考えた通り、$x\in S^n$に対してこれを極とする開半球$U_x$を取れば良い。
+  \begin{align*}
+    h_x:p^{-1}(U_x)&\to U_x\times p^{-1}(x)\approx U_x\times \mathbb R^n\\
+    (y,v)&\mapsto (y,\pi_x(v))
+  \end{align*}
+  $\pi_x$は$p^{-1}(x)$への射影とすれば、局所自明化を構築できる。
+\end{eg}
+\begin{eg}[法束]
+  $S^n\subset \mathbb R^{n+1}$の法束$p:E\to S^n,E=\{(x,v)\in S^n\times \mathbb R^{n+1}\mid \exists t\in R,v=tx\}$\\
+  先ほどと同様に$x,U_x$を取り
+  \begin{align*}
+    h_x:p^{-1}(U_x)&\to U_x\times \mathbb R\\
+    (y,v)&\mapsto (y,\pi_x(v))
+  \end{align*}
+  $\pi_x$は$x$に対する法線への正射影
+\end{eg}
+\begin{eg}[自然な線束]
+  $n$次元射影平面$\mathbb RP^n$は$R^{n+1}$内の原点を通る直線の集まりである。これは$S^n$の対蹠点を同一視したものともみなせる。この直線を$1$次元ベクトル空間としてみれば自然にベクトル束が定義できる。\\
+  $p:E\to \mathbb RP^n,E=\{(l,v)\in \mathbb RP^n\mid v\in l\}$\\
+  自然な包含により$\mathbb R^{n}\subset \mathbb R^{n+1}$と見れる。これを$S^{n},S^{n+1}$に対しても行えば$\mathbb RP^n\subset \mathbb RP^{n+1}$と見れる。これにより$\mathbb RP^\infty=\bigcap^{\infty}\mathbb RP^n$を考えられる。\\
+  $U\underset{open}{\subset}\mathbb RP^\infty:\Leftrightarrow \forall n, U\cap \mathbb RP^n \underset{open}{\subset}\mathbb RP^n$で位相をいれる。この位相により、$\mathbb RP^n=\varinjlim \mathbb RP^n$となる。先の包含により、自然な線束にも包含が入り、和集合を取ることにより、$\mathbb RP^\infty$にも自然な線束が入る。\\
+  局所自明化は$U_i=\{[x_0:x_1:...]\in \mathbb RP^\infty\mid x_i\neq 0\}$により与えられる。
+\end{eg}
+\begin{eg}
+  $\mathbb RP^n$の自然な線束は直行補空間を持つ\\
+  $E^{\perp}=\{(l,v)\in \mathbb RP^n\times \mathbb R^{n+1}\mid l\perp v\}$\\
+  ファイバーを$p^{-1}(l)=l^\perp$として持つ束となる。曲所持銘菓は射影により得られる。
+\end{eg}
+\begin{eg}[$G_k$]
+  $\mathbb RP^n$の自然な拡張として$\mathbb R^n$の原点を通るすべての$k$次超平面の集まりが考えられる。これを$G_k(\mathbb R^n)$とし、グラスマン多様体という。同様に、元をベクトル空間とみなす自然な$k$次元ベクトル束と直行補空間からなる$n-k$次元ベクトル束が構成できる。
+\end{eg}
+\begin{dfn}
+底空間が同じ２つのベクトル束
+\begin{align*}
+  p_1:E_1&\to B\\
+  p_2:E_2&\to B
+\end{align*}
+が同型とは同相写像
+\begin{align*}
+  h:E_1&\to E_2\\
+  p^{-1}_1(b)&\overset{\cong}{\to}p^{-1}_2(b)
+\end{align*}
+が存在すること
+\end{dfn}
+同型はすべての構造を保つので、普通同一視する。$E_1$と$E_2$が同型のとき、$E_1\approx E_2$と書く。
+
+\begin{eg}
+  法束$E$は自明束と同型
+  \begin{align*}
+    h:E&\overset{\approx}{\to}S^n\times \mathbb R\\
+    (x,tx)&\mapsto (x,t)
+  \end{align*}
+  $S^1$上の接束は自明束と同型
+  \begin{align*}
+    h:E&\overset{\approx}{\to}S^1\times \mathbb R\\
+    (e^{i\theta},ite^{i\theta})&\mapsto (e^{i\theta},t)
+  \end{align*}
+  メビウスの帯は$\mathbb RP^1$上の自然な線束と同型。ただし、底空間を$S^1\approx \mathbb RP^1$により同一視する。$l\in \mathbb RP^1$は傾き$\theta \in [0,\pi]$により一意に定まる($l_\theta$)。$(x,0)\in l_0$に対して$\theta$を連続的に動かすと、$\theta=\pi$のとき、$(-x,0)\in l_\pi=l_0$より、$(x,0)\sim (-x,0)$となり、メビウスの帯と同様のねじれが生じる。
+\end{eg}
+
+\subsection{切断}
+\begin{dfn}
+  ベクトル束$p:E\to B$の切断は$s:B\to E$で、$b\in B$に対して$s(b)\in p^{-1}(b)$となるもの。
+\end{dfn}
+これは、$ps=1$ともかける。同値性はすぐ示せる。各ファイバーから連続的にベクトルを一つ取ってきたものが切断である。したがって、各ベクトル束は自明な切断、零切断(各ファイバーに$0$を割り当てる)を持つ。零切断の像$\{(b,0)\mid b\in B\}$は零切断としばしば同一視される。
 %
 %
+
 \end{document}
